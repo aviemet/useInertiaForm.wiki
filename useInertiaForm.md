@@ -22,3 +22,87 @@ console.log(data)
   }
 } */
 ```
+
+### `setData`
+
+You can now use dot-notation to set nested data on the form data object.
+
+```javascript
+setData('user.lastName', 'Human')
+setData('user.brothers[0]', 'Jake')
+/* { 
+  user: { 
+    firstName: 'Finn',
+    lastName: 'Human'
+    brothers: ['Jake']
+  } 
+} */
+```
+
+### `getData`
+
+Retrieve nested data using dot-notation.
+
+```javascript
+getData('user.firstName')
+// 'Finn'
+```
+
+### `unsetData`
+
+Safely destroy a nested value on the form data object.
+
+```javascript
+unsetData('user.brothers')
+/* { 
+  user: { 
+    firstName: 'Finn'
+    lastName: 'Human'
+  } 
+} */
+```
+
+### `getError`
+
+Retrieve errors using dot notation as keys. Errors are not stored as nested data, but rather with the nested data "address" as a key. This mimics the way errors are returned from the server, but still allows us to use the same lookup string for both the data and the errors.
+
+```javascript
+getError('user.firstName')
+// 'Must exist'
+```
+
+In order to make error retrieval match the keys used for data setting and getting, errors returned by the server are prepended with a model name. However, this is only done if the original data passed to `useInertiaForm` has a single parent key. For instance, if the form data is a user object as such:
+
+```javascript
+const form = useInertiaForm({
+  user: {
+    username: 'somebody'
+  }
+})
+```
+
+In the example above, data and error setters and getters will work with the following values:
+
+```javascript
+form.getData('user.username')
+form.setData('user.username', 'other')
+
+form.getError('user.username')
+form.setError('user.username', 'An Error!')
+```
+
+If form data is a flat object, or has two root models, the keys won't be rewritten:
+
+```javascript
+const form = useInertiaForm({
+  username: 'somebody',
+  firstName: 'Some',
+  lastName: 'Body',
+})
+
+form.getData('username')
+form.setData('username', 'other')
+
+form.getError('username')
+form.setError('username', 'An Error!')
+```
