@@ -1,7 +1,3 @@
-A hook for using forms with Inertia.js, meant to be used as a direct replacement of Inertia's useForm hook.
+This project provides two main exports. The first is an updated version of `useForm` which fixes bugs mentioned in the Readme and adds support for nested data.
 
-It address two issues with the original; https://github.com/inertiajs/inertia/issues/1131, and https://github.com/inertiajs/inertia/discussions/1174.
-
-This was developed alongside a Rails project, so the form handling ethos follows Rails conventions, however, effort was taken to make it as agnostic as possible and it should be useable in a Laravel application as well.
-
-[Here is a codesandbox with usage examples for all hooks and components](https://codesandbox.io/s/useinertiaform-examples-0so45f)
+The second is a set of components and hooks which make it easier to work with nested form data. The hooks provide an easy way to create custom components, while the exported components do the work of providing React context wrappers and other conveniences.
